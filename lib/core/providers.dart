@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -34,10 +35,12 @@ final secureStoreProvider = Provider<SecureStore>(
 );
 
 final localStoreProvider = Provider<LocalStore>(
-  (ref) => FileStore(() async {
-    final support = await getApplicationSupportDirectory();
-    return Directory('${support.path}/kisan');
-  }),
+  (ref) => kIsWeb
+      ? SecureBackedLocalStore(ref.watch(secureStoreProvider))
+      : FileStore(() async {
+          final support = await getApplicationSupportDirectory();
+          return Directory('${support.path}/kisan');
+        }),
 );
 
 final networkStatusProvider = Provider<NetworkStatus>(

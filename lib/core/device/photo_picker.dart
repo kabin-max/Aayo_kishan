@@ -69,7 +69,7 @@ class DevicePhotoPicker implements PhotoPicker {
 
   @override
   Future<Uint8List?> recoverLost() async {
-    if (defaultTargetPlatform != TargetPlatform.android) return null;
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return null;
     try {
       final lost = await _picker.retrieveLostData();
       return await lost.file?.readAsBytes();
@@ -93,6 +93,7 @@ class DevicePhotoPicker implements PhotoPicker {
   /// The picker keeps the original from the gallery in a folder of its own,
   /// next to the smaller copy it returns. Both can hold the GPS position.
   Future<void> _deleteCopies() async {
+    if (kIsWeb) return;
     try {
       await for (final entry in (await _openFolder()).list()) {
         final name = entry.uri.pathSegments.lastWhere((s) => s.isNotEmpty);

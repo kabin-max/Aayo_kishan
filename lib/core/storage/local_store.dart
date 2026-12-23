@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import '../api/json.dart';
+import 'secure_store.dart';
 
 /// Small files in the app's private folder. Names begin with one of these
 /// prefixes, which decide what signing out removes.
@@ -103,4 +104,75 @@ class FileStore extends LocalStore {
         if (entry is File) entry.uri.pathSegments.last,
     ],
   );
+}
+
+/// Web fallback for [LocalStore] backed by [SecureStore] (browser storage).
+class SecureBackedLocalStore extends LocalStore {
+  SecureBackedLocalStore(this._secure);
+
+  static const _prefix = 'ls_';
+  static const _indexKey = '__ls_index__';
+
+  final SecureStore _secure;
+  Future<void> _last = Future.value();
+
+  Future<T> _run<T>(Future<T> Function() action) {
+    final result = _last.then((_) => action());
+    _last = result.then((_) {}, onError: (_) {});
+    return result;
+  }
+
+  Future<Set<String>> _readIndex() async {
+    final raw = await _secure.read(_indexKey);
+    if (raw == null) return <String>{};
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is List) {
+        return decoded.whereType<String>().toSet();
+      }
+    } on FormatException {
+      return <String>{};
+    }
+    return <String>{};
+  }
+
+  Future<void> _writeIndex(Set<String> index) =>
+      _secure.write(_indexKey, jsonEncode(index.toList()));
+
+  @override
+  Future<Uint8List?> read(String name) => _run(() async {
+    final raw = await _secure.read('$_prefix$name');
+    if (raw == null) return null;
+    try {
+      return base64Decode(raw);
+    } on FormatException {
+      return null;
+    }
+  });
+
+  @override
+  Future<void> write(
+    String name,
+    Uint8List bytes, {
+    bool onlyIfExists = false,
+  }) => _run(() async {
+    final index = await _readIndex();
+    if (onlyIfExists && !index.contains(name)) return;
+    await _secure.write('$_prefix$name', base64Encode(bytes));
+    if (index.add(name)) {
+      await _writeIndex(index);
+    }
+  });
+
+  @override
+  Future<void> delete(String name) => _run(() async {
+    await _secure.delete('$_prefix$name');
+    final index = await _readIndex();
+    if (index.remove(name)) {
+      await _writeIndex(index);
+    }
+  });
+
+  @override
+  Future<List<String>> names() => _run(() async => (await _readIndex()).toList());
 }

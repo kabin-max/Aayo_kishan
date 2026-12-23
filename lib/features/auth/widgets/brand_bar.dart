@@ -20,17 +20,20 @@ class BrandBar extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: Gap.sm,
         children: [
-          const DecoratedBox(
+          DecoratedBox(
             decoration: BoxDecoration(
-              color: KisanColors.sindoor,
+              color: KisanColors.card,
               borderRadius: Corner.control,
+              border: Border.fromBorderSide(kisanBorder),
             ),
-            child: SizedBox.square(
-              dimension: 40,
-              child: Icon(
-                Icons.agriculture_rounded,
-                size: 24,
-                color: KisanColors.onSindoor,
+            child: ClipRRect(
+              borderRadius: Corner.control,
+              child: Image.asset(
+                'assets/images/logo.png',
+                width: 44,
+                height: 44,
+                fit: BoxFit.contain,
+                excludeFromSemantics: true,
               ),
             ),
           ),
