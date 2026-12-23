@@ -100,6 +100,9 @@ class AppLocalizationsNe extends AppLocalizations {
   String get sendCode => 'कोड पठाउनुहोस्';
 
   @override
+  String get codeTitle => 'कोड लेख्नुहोस्';
+
+  @override
   String get codeLabel => 'SMS मा आएको कोड';
 
   @override
@@ -341,6 +344,12 @@ class AppLocalizationsNe extends AppLocalizations {
   String get locationAgain => 'ठाउँ फेरि राख्नुहोस्';
 
   @override
+  String get locationFinding => 'तपाईंको स्थान खोज्दै…';
+
+  @override
+  String get locationRemove => 'यो ठाउँ हटाउनुहोस्';
+
+  @override
   String get locationPrivacy =>
       'स्वीकार गरेपछि मात्र किन्नेले यो ठाउँ देख्छन्।';
 
@@ -394,6 +403,10 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get declineOrder => 'अस्वीकार गर्नुहोस्';
+
+  @override
+  String get declineOrderConfirm =>
+      'यो अनुरोध अस्वीकार गर्ने? पछि फिर्ता गर्न मिल्दैन।';
 
   @override
   String answerBefore(String time) {

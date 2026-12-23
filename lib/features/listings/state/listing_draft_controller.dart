@@ -89,9 +89,18 @@ class ListingDraftController extends AsyncNotifier<ListingDraft> {
   /// Marks the pickup point where the farmer stands now. Throws
   /// `LocationException`.
   Future<void> addLocation() async {
+    final id = (await future).id;
+    if (!ref.mounted) return;
     final location = await ref.read(pickupLocationProvider).current();
-    if (ref.mounted) await edit((draft) => draft.copyWith(location: location));
+    if (!ref.mounted) return;
+    // Finding the point takes a while. If this listing was posted meanwhile,
+    // the point must not end up in the next one.
+    await edit(
+      (draft) => draft.id == id ? draft.copyWith(location: location) : draft,
+    );
   }
+
+  Future<void> removeLocation() => edit((draft) => draft.withoutLocation());
 
   /// Saves the listing for posting and empties the form. Returns what is
   /// missing, or an empty set. Sending goes on by itself: follow it in

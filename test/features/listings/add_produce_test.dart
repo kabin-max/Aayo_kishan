@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:aayo_kishan/core/api/api_exception.dart';
@@ -67,6 +68,22 @@ void main() {
       );
     },
   );
+
+  test('a slow pickup point does not end up in the next listing', () async {
+    await start();
+    await draft().addPhoto(PhotoSource.camera);
+    await draft().edit(
+      (d) => d.copyWith(produceTypeId: 1, quantityKg: 40, pricePerKg: 80),
+    );
+    final hold = app.location.hold = Completer<void>();
+    final locating = draft().addLocation();
+    await pumpEventQueue();
+    expect(await draft().submit(), isEmpty);
+    hold.complete();
+    await locating;
+    final next = await app.container.read(listingDraftProvider.future);
+    expect(next.location, isNull);
+  });
 
   test('checks the limits before saving', () async {
     await start();

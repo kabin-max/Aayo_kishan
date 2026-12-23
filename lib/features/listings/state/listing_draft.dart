@@ -32,6 +32,7 @@ class ListingDraft {
     this.district = '',
     this.municipality = '',
     this.location,
+    this.locatesItself = true,
   });
 
   factory ListingDraft.fromJson(Json json, Uint8List? photo) => ListingDraft(
@@ -46,6 +47,7 @@ class ListingDraft {
     location: json['lat'] == null
         ? null
         : (lat: asDouble(json['lat']), lng: asDouble(json['lng'])),
+    locatesItself: json['locatesItself'] as bool? ?? true,
   );
 
   /// Becomes the listing's id, so posting twice creates one listing.
@@ -61,6 +63,10 @@ class ListingDraft {
   final String municipality;
   final LatLng? location;
 
+  /// Whether the form may mark the pickup point without being asked. False
+  /// once the farmer has removed it.
+  final bool locatesItself;
+
   Json toJson() => {
     'id': id,
     'availableUntil': dateToJson(availableUntil),
@@ -71,6 +77,7 @@ class ListingDraft {
     'municipality': municipality,
     'lat': location?.lat,
     'lng': location?.lng,
+    'locatesItself': locatesItself,
   };
 
   ListingDraft copyWith({
@@ -92,6 +99,19 @@ class ListingDraft {
     district: district ?? this.district,
     municipality: municipality ?? this.municipality,
     location: location ?? this.location,
+    locatesItself: locatesItself,
+  );
+
+  ListingDraft withoutLocation() => ListingDraft(
+    id: id,
+    availableUntil: availableUntil,
+    photo: photo,
+    produceTypeId: produceTypeId,
+    quantityKg: quantityKg,
+    pricePerKg: pricePerKg,
+    district: district,
+    municipality: municipality,
+    locatesItself: false,
   );
 
   /// The latest day a listing may run to, for the date picker.

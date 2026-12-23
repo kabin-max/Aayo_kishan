@@ -100,6 +100,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sendCode => 'Send code';
 
   @override
+  String get codeTitle => 'Enter the code';
+
+  @override
   String get codeLabel => 'Code from SMS';
 
   @override
@@ -345,6 +348,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get locationAgain => 'Mark it again';
 
   @override
+  String get locationFinding => 'Finding your location…';
+
+  @override
+  String get locationRemove => 'Remove this point';
+
+  @override
   String get locationPrivacy =>
       'A buyer sees this point only after you accept.';
 
@@ -399,6 +408,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get declineOrder => 'Decline';
+
+  @override
+  String get declineOrderConfirm =>
+      'Decline this request? This cannot be undone.';
 
   @override
   String answerBefore(String time) {

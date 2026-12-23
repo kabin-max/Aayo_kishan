@@ -144,7 +144,12 @@ class FarmerForm extends ConsumerWidget {
           section(FarmerField.placeAndDate, [
             title(5, l10n.placeAndDate),
             FarmerPlaceDateRow(draft: draft, now: now),
-            FarmerPickupPoint(marked: draft.location != null),
+            FarmerPickupPoint(
+              // A new listing looks for its own point.
+              key: ValueKey(draft.id),
+              marked: draft.location != null,
+              locatesItself: draft.locatesItself,
+            ),
           ]),
         ],
       ),

@@ -251,6 +251,12 @@ abstract class AppLocalizations {
   /// **'कोड पठाउनुहोस्'**
   String get sendCode;
 
+  /// No description provided for @codeTitle.
+  ///
+  /// In ne, this message translates to:
+  /// **'कोड लेख्नुहोस्'**
+  String get codeTitle;
+
   /// No description provided for @codeLabel.
   ///
   /// In ne, this message translates to:
@@ -707,6 +713,18 @@ abstract class AppLocalizations {
   /// **'ठाउँ फेरि राख्नुहोस्'**
   String get locationAgain;
 
+  /// No description provided for @locationFinding.
+  ///
+  /// In ne, this message translates to:
+  /// **'तपाईंको स्थान खोज्दै…'**
+  String get locationFinding;
+
+  /// No description provided for @locationRemove.
+  ///
+  /// In ne, this message translates to:
+  /// **'यो ठाउँ हटाउनुहोस्'**
+  String get locationRemove;
+
   /// No description provided for @locationPrivacy.
   ///
   /// In ne, this message translates to:
@@ -814,6 +832,12 @@ abstract class AppLocalizations {
   /// In ne, this message translates to:
   /// **'अस्वीकार गर्नुहोस्'**
   String get declineOrder;
+
+  /// No description provided for @declineOrderConfirm.
+  ///
+  /// In ne, this message translates to:
+  /// **'यो अनुरोध अस्वीकार गर्ने? पछि फिर्ता गर्न मिल्दैन।'**
+  String get declineOrderConfirm;
 
   /// No description provided for @answerBefore.
   ///

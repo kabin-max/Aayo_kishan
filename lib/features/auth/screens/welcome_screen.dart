@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,16 +8,15 @@ import '../../../core/theme/kisan_colors.dart';
 import '../../../core/theme/kisan_theme.dart';
 import '../../../core/widgets/kisan_button.dart';
 import '../../../l10n/l10n.dart';
-import '../data/auth_repository.dart';
 import '../data/phone_number.dart';
 import '../state/session.dart';
 import '../state/session_controller.dart';
 import '../widgets/brand_bar.dart';
-import '../widgets/code_step.dart';
 import '../widgets/inline_error.dart';
 import '../widgets/role_picker.dart';
+import 'code_screen.dart';
 
-/// Login. It grows: role and phone first, then the code from the SMS.
+/// Login: role and phone. The code from the SMS is asked on [CodeScreen].
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
 
@@ -25,7 +26,6 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   final _phone = TextEditingController();
-  CodeChallenge? _challenge;
   bool _sending = false;
   bool _phoneInvalid = false;
   String? _error;
@@ -49,7 +49,15 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       final challenge = await ref
           .read(sessionProvider.notifier)
           .sendCode(phone);
-      if (mounted) setState(() => _challenge = challenge);
+      if (!mounted) return;
+      // Belongs to this page, so the router removes both after signing in.
+      unawaited(
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => CodeScreen(challenge: challenge),
+          ),
+        ),
+      );
     } on Exception catch (error) {
       if (mounted) setState(() => _error = context.l10n.errorFrom(error));
     } finally {
@@ -63,7 +71,6 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     final text = Theme.of(context).textTheme;
     final session = ref.watch(sessionProvider);
     final expired = session is SignedOut && session.expired;
-    final challenge = _challenge;
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -101,13 +108,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                       ],
                     ),
                     RolePicker(note: l10n.roleNewOnly),
-                    if (challenge == null)
-                      ..._phoneStep(l10n)
-                    else
-                      CodeStep(
-                        challenge: challenge,
-                        onChangePhone: () => setState(() => _challenge = null),
-                      ),
+                    ..._phoneStep(l10n),
                     Text(
                       l10n.phonePrivacy,
                       textAlign: TextAlign.center,

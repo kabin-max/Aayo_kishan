@@ -1,9 +1,16 @@
 import 'dart:async';
 
+import 'package:aayo_kishan/app/screens.dart';
+import 'package:aayo_kishan/core/router/router.dart';
+import 'package:aayo_kishan/features/auth/screens/code_screen.dart';
+import 'package:aayo_kishan/features/auth/screens/setup_screen.dart';
 import 'package:aayo_kishan/features/auth/screens/welcome_screen.dart';
 import 'package:aayo_kishan/features/auth/state/session.dart';
 import 'package:aayo_kishan/features/auth/widgets/role_picker.dart';
 import 'package:aayo_kishan/features/profile/data/profile.dart';
+import 'package:aayo_kishan/core/theme/kisan_theme.dart';
+import 'package:aayo_kishan/l10n/l10n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -126,6 +133,53 @@ void main() {
     await sendCode(tester);
     await tapText(tester, ne.changePhone);
     expect(find.text(ne.sendCode), findsOneWidget);
+    // The number is still there to correct.
+    expect(find.text('९८०००००००१'), findsOneWidget);
+  });
+
+  testWidgets('the code has its own page, without the roles', (tester) async {
+    setPhone(tester);
+    await open(tester);
+    await tapText(tester, ne.roleFarmerName);
+    await sendCode(tester);
+    expect(find.byType(CodeScreen), findsOneWidget);
+    expect(find.byType(RolePicker), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+    await answer(tester);
+    expect(find.byType(CodeScreen), findsNothing);
+    expect(find.byType(RolePicker), findsOneWidget);
+    expect(app.container.read(chosenRoleProvider), UserRole.farmer);
+  });
+
+  testWidgets('the real router leaves the code page after signing in', (
+    tester,
+  ) async {
+    setPhone(tester);
+    app = TestApp();
+    app.server
+      ..on(otp, (_) => ok({'challengeId': 'ch1'}))
+      ..on(verify, (_) => ok(sessionJson()));
+    await tester.runAsync(app.start);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: app.container,
+        child: MaterialApp.router(
+          theme: buildKisanTheme(),
+          locale: const Locale('ne'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: kisanLocalizationsDelegates,
+          routerConfig: app.container.read(routerProvider(kisanScreens)),
+        ),
+      ),
+    );
+    await answer(tester);
+    await sendCode(tester);
+    expect(find.byType(CodeScreen), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '123456');
+    await tapText(tester, ne.verifyCode);
+    expect(find.byType(SetupScreen), findsOneWidget);
+    expect(find.byType(CodeScreen, skipOffstage: false), findsNothing);
   });
 
   testWidgets('says to sign in again when the server ended the session', (

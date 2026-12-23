@@ -171,15 +171,31 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('the pickup point is optional, and can be marked again', (
+  testWidgets('the pickup point is marked by itself, and stays removed', (
     tester,
   ) async {
     final host = FarmerHost(tester);
     _answerPosts(host);
     await host.open(const AddProduceScreen());
-    expect(find.text(host.l10n.locationPrivacy), findsOneWidget);
+    expect(find.text('Pickup point marked'), findsOneWidget);
+    expect(_draft(host).location, (lat: 27.62, lng: 85.54));
+
+    await host.tapText('Remove this point');
+    expect(find.text('Pickup point marked'), findsNothing);
+    expect(_draft(host).location, isNull);
+    final saved = ListingDraft.fromJson(_draft(host).toJson(), null);
+    expect(saved.locatesItself, isFalse);
+    await host.close();
+  });
+
+  testWidgets('the pickup point is optional, and can be marked again', (
+    tester,
+  ) async {
+    final host = FarmerHost(tester);
+    _answerPosts(host);
     host.app.location.problem = LocationProblem.imprecise;
-    await host.tapText('Mark where I am now');
+    await host.open(const AddProduceScreen());
+    expect(find.text(host.l10n.locationPrivacy), findsOneWidget);
     expect(find.text(host.l10n.locationImprecise), findsOneWidget);
     expect(_draft(host).location, isNull);
 
@@ -258,7 +274,7 @@ void main() {
           host.app.server.on('GET /v1/produce-types', (_) => ok(_manyTypes)),
     );
     await host.tapText(host.l10n.postListing);
-    await host.tapText(host.l10n.useMyLocation);
+    await host.tapText(host.l10n.locationAgain);
     await host.tapText(host.l10n.produceShowAll);
     await host.tapText(host.l10n.photoTake);
     await host.tapText(host.l10n.actionChange);

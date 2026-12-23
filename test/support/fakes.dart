@@ -162,8 +162,12 @@ class FakePicker implements PhotoPicker {
 class FakeLocation implements CoarseLocation, PickupLocation {
   LocationProblem? problem;
 
+  /// Keeps the answer back until completed.
+  Completer<void>? hold;
+
   @override
   Future<LatLng> current() async {
+    await hold?.future;
     if (problem case final problem?) throw LocationException(problem);
     return (lat: 27.62, lng: 85.54);
   }
