@@ -1,0 +1,19 @@
+# Local PostgreSQL for development. Reads .env.db; start it with "npm run db:up".
+name: kisan
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: kisan_owner
+      POSTGRES_DB: kisan
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env.db}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "kisan_owner", "-d", "kisan"]
+      interval: 2s
+      retries: 30
+volumes:
+  db:

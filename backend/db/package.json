@@ -1,0 +1,22 @@
+{
+  "name": "@kisan/db",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PostgreSQL schema, access rules and database tests for Kisan",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "migrate": "node migrate.mjs",
+    "migrate:seed": "node migrate.mjs --seed",
+    "start:test": "node testing/start.mjs",
+    "test": "node testing/run-tests.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "embedded-postgres": "17.12.0-beta.19"
+  }
+}
