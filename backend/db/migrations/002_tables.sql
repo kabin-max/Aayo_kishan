@@ -127,9 +127,12 @@ create table public.orders (
   status public.order_status not null default 'requested',
   expires_at timestamptz(3) not null default now() + interval '24 hours',
   expiry_reported boolean not null default false, -- expire_orders has returned it
+  listing_removed boolean not null default false,  -- cancelled because the listing was hidden
+  removal_reported boolean not null default false, -- take_hidden_orders has returned it
   created_at timestamptz(3) not null default now(),
   updated_at timestamptz(3) not null default now(),
   check (consumer_id <> farmer_id),
+  check (not listing_removed or status = 'cancelled'),
   -- An order can only name the farmer who owns the listing.
   foreign key (listing_id, farmer_id) references public.listings (id, farmer_id)
 );
@@ -140,6 +143,7 @@ create index orders_consumer_idx on public.orders (consumer_id, created_at desc,
 create index orders_farmer_idx on public.orders (farmer_id, created_at desc, id desc);
 create index orders_to_expire_idx on public.orders (expires_at)
   where status = 'requested' or (status = 'expired' and not expiry_reported);
+create index orders_to_tell_removed_idx on public.orders (id) where listing_removed and not removal_reported;
 
 create table public.reviews (
   id uuid primary key default gen_random_uuid(),

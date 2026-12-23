@@ -35,7 +35,9 @@ test('database errors become contract codes', () => {
 });
 
 test('logs and answers never repeat a database message', () => {
-  const error = databaseError('53300', 'Key (phone)=(+9779812345678)');
-  assert.ok(!describeError(error).includes('98123'));
-  assert.ok(!toApiError(error).message.includes('98123'));
+  const error = databaseError('53300', 'Key (phone)=(+9779812345678), lat 27.691234');
+  for (const secret of ['98123', '27.69']) {
+    assert.ok(!describeError(error).includes(secret));
+    assert.ok(!toApiError(error).message.includes(secret));
+  }
 });

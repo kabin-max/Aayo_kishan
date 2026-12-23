@@ -1,5 +1,6 @@
 -- Buy requests and what follows from them.
--- Lock order everywhere: own profile, listing, order.
+-- Lock order everywhere: own profile, listing, order. Hiding a listing also locks the
+-- listing first and its orders second. The jobs skip locked orders and never wait.
 
 -- p_id is made by the app, so that a retry gets the same order.
 create function app.request_order(p_id uuid, p_listing uuid, p_quantity_kg numeric) returns uuid
@@ -102,12 +103,14 @@ begin
     and l.farmer_id = app.current_user_id()
   for update;
   v_order := private.take_order(p_order, 'farmer', 'requested');
+  -- Hiding cancels waiting requests, so this is a second line of defence.
+  if v_listing.status = 'hidden' then perform private.fail('listing_unavailable'); end if;
   if v_listing.quantity_remaining_kg < v_order.quantity_kg then
     perform private.fail('insufficient_stock');
   end if;
   update public.listings
   set quantity_remaining_kg = quantity_remaining_kg - v_order.quantity_kg,
-      -- A closed or hidden listing stays so.
+      -- A closed listing stays closed.
       status = case when status = 'active' and quantity_remaining_kg = v_order.quantity_kg
                     then 'sold_out' else status end
   where id = v_listing.id;
@@ -137,6 +140,24 @@ begin
   perform private.take_order(p_order, 'farmer', 'accepted');
   update public.orders set status = 'completed' where id = p_order;
 end $$;
+
+-- When the Kisan team hides a listing, its waiting requests are cancelled with it.
+-- Overdue ones are left for expire_orders, and accepted orders stay.
+create function private.cancel_hidden_requests() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  -- With an older snapshot, a request sent just before would be missed.
+  if current_setting('transaction_isolation') <> 'read committed' then
+    raise exception 'hide listings in a READ COMMITTED transaction';
+  end if;
+  update public.orders set status = 'cancelled', listing_removed = true
+  where listing_id = new.id and status = 'requested' and expires_at > clock_timestamp();
+  return null;
+end $$;
+create trigger cancel_hidden_requests after update on public.listings
+  for each row when (new.status = 'hidden' and old.status <> 'hidden')
+  execute function private.cancel_hidden_requests();
 
 create type app.order_row as (
   id uuid, listing_id uuid, status text, produce_type_id int, name_ne text, name_en text,
@@ -270,7 +291,21 @@ as $$
   returning o.id
 $$;
 
+-- For the same job: orders cancelled by hiding a listing, each returned once.
+create function app.take_hidden_orders() returns setof uuid
+language sql security definer set search_path = ''
+as $$
+  with due as materialized (
+    select id from public.orders
+    where listing_removed and not removal_reported
+    for update skip locked)
+  update public.orders o set removal_reported = true
+  from due where o.id = due.id
+  returning o.id
+$$;
+
 -- Who to tell: the farmer about 'requested' and 'cancelled', the consumer about the rest.
+-- An order cancelled by hiding its listing has only the event 'listing_removed'.
 -- The event must match the order's present status, so it cannot be used to collect tokens
 -- at will. A signed-in caller must be a party; the job has no signed-in user.
 create function app.notification_targets(p_order uuid, p_event text)
@@ -278,7 +313,8 @@ returns table (token text, platform text, language text)
 language plpgsql stable security definer set search_path = ''
 as $$
 begin
-  if not coalesce(p_event in ('requested', 'accepted', 'declined', 'expired', 'completed', 'cancelled'), false) then
+  if not coalesce(p_event in ('requested', 'accepted', 'declined', 'expired', 'completed', 'cancelled',
+                               'listing_removed'), false) then
     perform private.fail('validation_failed');
   end if;
   return query
@@ -288,7 +324,8 @@ begin
     on t.id = case when p_event in ('requested', 'cancelled') then o.farmer_id else o.consumer_id end
   join public.device_tokens d on d.user_id = t.id
   join private.sessions s on s.id = d.session_id and s.revoked_at is null and s.expires_at > now()
-  where o.id = p_order and private.effective_status(o)::text = p_event
+  where o.id = p_order and p_event = case when o.listing_removed then 'listing_removed'
+                                   else private.effective_status(o)::text end
     and (app.current_user_id() is null or app.current_user_id() in (o.consumer_id, o.farmer_id));
 end $$;
 
@@ -297,5 +334,6 @@ grant execute on function
   app.cancel_order(uuid), app.complete_order(uuid),
   app.my_orders(timestamptz, uuid, int), app.get_order(uuid), app.get_order_contact(uuid),
   app.create_review(uuid, int, text), app.create_report(text, uuid, text),
-  app.log_event(text, int, text), app.expire_orders(), app.notification_targets(uuid, text)
+  app.log_event(text, int, text), app.expire_orders(), app.take_hidden_orders(),
+  app.notification_targets(uuid, text)
 to kisan_api;

@@ -12,7 +12,14 @@ import type { PushMessage } from '../../src/notifications/push.js';
 import { ExpiryJob } from '../../src/orders/expiry.job.js';
 import { plainPhoto } from './photos.js';
 
-Logger.overrideLogger(['error', 'fatal']);
+/** Everything any server of this test run has logged. Errors are also shown. */
+export const logged: string[] = [];
+const keep = (...parts: unknown[]) => void logged.push(parts.join(' '));
+const show = (...parts: unknown[]) => {
+  keep(...parts);
+  console.error(...parts);
+};
+Logger.overrideLogger({ log: keep, warn: keep, error: show, fatal: show });
 
 export interface TestDatabase {
   apiUrl: string;
@@ -173,7 +180,8 @@ export async function newPerson(api: Api, role: 'farmer' | 'consumer'): Promise<
   return person;
 }
 
-export const FARM = { lat: 27.691234, lng: 85.341234 };
+/** With every digit a phone can send. */
+export const FARM = { lat: 27.691234567890123, lng: 85.34123456789012 };
 
 export function listingBody(photoKey: string, change: Record<string, unknown> = {}) {
   return {

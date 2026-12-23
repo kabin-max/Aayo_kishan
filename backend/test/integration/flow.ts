@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
-import { asOwner, FARM, newListing, newPerson } from '../helpers/api.js';
+import { asOwner, FARM, logged, newListing, newPerson } from '../helpers/api.js';
 import type { Context } from './api.test.js';
 
 const LISTING_FIELDS = [
@@ -58,7 +58,7 @@ export function flowTests(context: Context): void {
     // Until here, nobody may have seen the other's number or the farm's position.
     assert.equal(farmer.sees(consumer.phone.slice(4)), false);
     assert.equal(consumer.sees(farmer.phone.slice(4)), false);
-    assert.equal(consumer.sees(String(FARM.lat)) || consumer.sees(String(FARM.lng)), false);
+    assert.equal(consumer.sees('27.691') || consumer.sees('85.341'), false);
 
     const accepted = await farmer.call('POST', `/v1/orders/${orderId}/accept`);
     assert.equal(accepted.status, 200);
@@ -124,6 +124,64 @@ export function flowTests(context: Context): void {
     const sent = api.pushes.filter((push) => push.token === 'expiry-device');
     assert.deepEqual(sent.map((push) => push.data), [{ orderId: id, event: 'expired' }]);
     assert.equal((await consumer.call('GET', `/v1/orders/${id}`)).body.status, 'expired');
+  });
+
+  test('hiding a listing cancels its waiting requests, and the job tells each buyer once', async () => {
+    const { api, db } = context;
+    const [farmer, waiting, accepted] = await Promise.all([
+      newPerson(api, 'farmer'), newPerson(api, 'consumer'), newPerson(api, 'consumer'),
+    ]);
+    const devices = [[farmer, 'removed-farmer'], [waiting, 'removed-waiting'], [accepted, 'removed-accepted']] as const;
+    for (const [person, token] of devices) {
+      assert.equal((await person.call('PUT', '/v1/device-tokens', { token, platform: 'android' })).status, 204);
+    }
+    const listingId = await newListing(farmer);
+    const request = async (buyer: typeof waiting) =>
+      (await buyer.call('POST', '/v1/orders', { id: randomUUID(), listingId, quantityKg: 2 })).body.id as string;
+    const [waitingId, acceptedId] = [await request(waiting), await request(accepted)];
+    await farmer.call('POST', `/v1/orders/${acceptedId}/accept`);
+    await api.settled();
+    const before = api.pushes.length;
+
+    await asOwner(db, "update public.listings set status = 'hidden' where id = $1", [listingId]);
+    assert.equal((await waiting.call('GET', `/v1/orders/${waitingId}`)).body.status, 'cancelled');
+    assert.equal((await accepted.call('GET', `/v1/orders/${acceptedId}`)).body.status, 'accepted');
+    const late = await farmer.call('POST', `/v1/orders/${waitingId}/accept`);
+    assert.deepEqual([late.status, late.body.error.code], [409, 'invalid_status']);
+
+    await Promise.all([api.runExpiryJob(), api.runExpiryJob()]);
+    await api.runExpiryJob();
+    await api.settled();
+    const sent = api.pushes.slice(before).filter(({ token }) => token.startsWith('removed-'));
+    assert.deepEqual(
+      sent.map(({ token, title, data }) => ({ token, title, data })),
+      [{ token: 'removed-waiting', title: 'अनुरोध रद्द भयो', data: { orderId: waitingId, event: 'listing_removed' } }],
+    );
+  });
+
+  test('the pickup point keeps every digit and reaches only the accepted buyer', async () => {
+    const { api } = context;
+    const [farmer, buyer, other] = await Promise.all([
+      newPerson(api, 'farmer'), newPerson(api, 'consumer'), newPerson(api, 'consumer'),
+    ]);
+    const listingId = await newListing(farmer);
+    const ids = await Promise.all([buyer, other].map(async (person) =>
+      (await person.call('POST', '/v1/orders', { id: randomUUID(), listingId, quantityKg: 2 })).body.id));
+    await farmer.call('POST', `/v1/orders/${ids[0]}/accept`);
+    assert.deepEqual((await buyer.call('GET', `/v1/orders/${ids[0]}`)).body.contact, { phone: farmer.phone, ...FARM });
+
+    const refused = await farmer.call('POST', '/v1/listings', { lat: 91.691234, lng: 185.341234 });
+    assert.equal(refused.status, 400);
+    for (const path of ['/v1/orders', `/v1/orders/${ids[1]}`, `/v1/listings/${listingId}`, '/v1/listings?lat=27.7&lng=85.3']) {
+      assert.equal((await other.call('GET', path)).status, 200);
+    }
+    await farmer.call('GET', '/v1/listings/mine');
+    await farmer.call('GET', '/v1/orders');
+    for (const digits of ['.691234', '.341234']) {
+      assert.equal(other.sees(digits) || farmer.sees(digits), false);
+      assert.equal(logged.some((line) => line.includes(digits)), false);
+    }
+    assert.equal(logged.some((line) => line.includes(farmer.phone.slice(4))), false);
   });
 
   test('lists come in pages without gaps or repeats', async () => {

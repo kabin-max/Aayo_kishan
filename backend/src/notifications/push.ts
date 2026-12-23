@@ -1,6 +1,13 @@
 export const PUSH_SENDER = Symbol('PushSender');
 
-export type OrderEvent = 'requested' | 'accepted' | 'declined' | 'cancelled' | 'completed' | 'expired';
+export type OrderEvent =
+  | 'requested'
+  | 'accepted'
+  | 'declined'
+  | 'cancelled'
+  | 'completed'
+  | 'expired'
+  | 'listing_removed';
 
 export interface PushMessage {
   token: string;
@@ -49,6 +56,10 @@ const TEXTS: Record<OrderEvent, { ne: Text; en: Text }> = {
   expired: {
     ne: { title: 'अनुरोधको म्याद सकियो', body: 'किसानले २४ घण्टाभित्र जवाफ दिनुभएन।' },
     en: { title: 'Request expired', body: 'The farmer did not answer within 24 hours.' },
+  },
+  listing_removed: {
+    ne: { title: 'अनुरोध रद्द भयो', body: 'यो तरकारी सूचीबाट हटाइएको छ।' },
+    en: { title: 'Request cancelled', body: 'The listing was removed.' },
   },
 };
 
