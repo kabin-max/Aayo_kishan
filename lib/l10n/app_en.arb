@@ -120,6 +120,7 @@
   "requestsOlder": "Older",
   "acceptOrder": "Accept",
   "declineOrder": "Decline",
+  "declineOrderConfirm": "Decline this request? This cannot be undone.",
   "answerBefore": "Answer by {time}",
   "browseTitle": "Fresh produce",
   "browseEmpty": "No produce right now",

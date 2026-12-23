@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/format/bikram_sambat.dart';
 import '../../../core/format/nepal_time.dart';
 import '../../../core/format/numbers.dart';
 import '../../../l10n/l10n.dart';
@@ -27,15 +28,21 @@ extension BuyerTexts on AppLocalizations {
   String untilDay(DateTime day, DateTime now) => availableUntilDate(
     day == nepalToday(now)
         ? dateToday
-        : DateFormat.MMMMd(localeName).format(day),
+        : formatNepalDay(day, nepali: isNepali, localeName: localeName),
   );
 
   /// When a list was saved: only the time if that was today.
   String savedTime(DateTime at, DateTime now) {
     final local = now.toLocal();
-    final format = DateUtils.isSameDay(at, local)
-        ? DateFormat.jm(localeName)
-        : DateFormat.MMMd(localeName).add_jm();
-    return format.format(at);
+    if (DateUtils.isSameDay(at, local)) {
+      return DateFormat.jm(localeName).format(at);
+    }
+    if (isNepali) {
+      final bs = toBikramSambat(at);
+      if (bs != null) {
+        return '${bs.formatNepali()}, ${DateFormat.jm(localeName).format(at)}';
+      }
+    }
+    return DateFormat.MMMd(localeName).add_jm().format(at);
   }
 }

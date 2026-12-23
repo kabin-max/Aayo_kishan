@@ -1,6 +1,6 @@
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/format/bikram_sambat.dart';
 import '../../../core/theme/kisan_colors.dart';
 import '../../../core/theme/kisan_theme.dart';
 import '../../../core/widgets/kisan_card.dart';
@@ -15,10 +15,14 @@ StatusTone orderTone(OrderStatus status) => switch (status) {
   OrderStatus.expired || OrderStatus.cancelled => StatusTone.neutral,
 };
 
-/// Day and time in Nepal, such as "Thu, Dec 24, 8:45 AM".
+/// Day and time in Nepal, such as "Thu, Dec 24, 8:45 AM" (BS in Nepali).
 String formatOrderTime(DateTime time, AppLocalizations l10n) {
   final nepal = time.toUtc().add(const Duration(hours: 5, minutes: 45));
-  return DateFormat.MMMEd(l10n.localeName).add_jm().format(nepal);
+  return formatNepalDateTime(
+    nepal,
+    nepali: l10n.isNepali,
+    localeName: l10n.localeName,
+  );
 }
 
 /// The steps of an order: requested, accepted, completed. An order that ended

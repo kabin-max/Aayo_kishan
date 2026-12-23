@@ -43,6 +43,17 @@ class _OrderDetailActionsState extends ConsumerState<OrderDetailActions> {
     }
   }
 
+  Future<void> _decline() async {
+    final l10n = context.l10n;
+    final agreed = await confirm(
+      context,
+      title: l10n.declineOrderConfirm,
+      action: l10n.declineOrder,
+      kind: KisanButtonKind.destructive,
+    );
+    if (agreed && mounted) await _run(OrderAction.decline);
+  }
+
   Future<void> _complete() async {
     final l10n = context.l10n;
     final agreed = await confirm(
@@ -93,7 +104,7 @@ class _OrderDetailActionsState extends ConsumerState<OrderDetailActions> {
         secondary: KisanButton(
           kind: KisanButtonKind.secondary,
           label: l10n.declineOrder,
-          onPressed: () => _run(OrderAction.decline),
+          onPressed: _decline,
         ),
         primary: KisanButton(
           label: l10n.acceptOrder,

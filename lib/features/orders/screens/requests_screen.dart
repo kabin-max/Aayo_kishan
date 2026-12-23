@@ -56,6 +56,16 @@ class _RequestsScreenState extends ConsumerState<RequestsScreen> {
 
   Future<void> _act(Order order, OrderAction action) async {
     final l10n = context.l10n;
+    if (action == OrderAction.decline) {
+      final agreed = await confirm(
+        context,
+        title: l10n.declineOrder,
+        body: l10n.declineOrderConfirm,
+        action: l10n.declineOrder,
+        kind: KisanButtonKind.destructive,
+      );
+      if (!agreed || !mounted) return;
+    }
     if (action == OrderAction.complete) {
       final agreed = await confirm(
         context,

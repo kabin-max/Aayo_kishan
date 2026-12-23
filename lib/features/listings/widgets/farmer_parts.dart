@@ -1,7 +1,7 @@
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/api/api_exception.dart';
+import '../../../core/format/bikram_sambat.dart';
 import '../../../core/format/nepal_time.dart';
 import '../../../core/state/paged_controller.dart';
 import '../../../core/theme/kisan_colors.dart';
@@ -10,7 +10,7 @@ import '../../../core/widgets/kisan_button.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../l10n/l10n.dart';
 
-/// "Until today", "Until tomorrow" or "Until 26 Dec".
+/// "Until today", "Until tomorrow" or "Until 26 Dec" (BS in Nepali).
 String untilDay(BuildContext context, DateTime day, DateTime now) {
   final l10n = context.l10n;
   final today = nepalToday(now);
@@ -18,7 +18,9 @@ String untilDay(BuildContext context, DateTime day, DateTime now) {
   if (day == DateTime(today.year, today.month, today.day + 1)) {
     return l10n.availableUntilDate(l10n.dateTomorrow);
   }
-  return l10n.availableUntilDate(DateFormat.MMMMd(l10n.localeName).format(day));
+  return l10n.availableUntilDate(
+    formatNepalDay(day, nepali: l10n.isNepali, localeName: l10n.localeName),
+  );
 }
 
 void showNote(BuildContext context, String text) =>

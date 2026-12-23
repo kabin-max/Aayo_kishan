@@ -68,6 +68,8 @@ void main() {
       ..on('POST /v1/orders/o1/decline', (_) => refuse(409, 'invalid_status'))
       ..on(load, (_) => ok(orderJson('o1', status: 'cancelled', version: 1)));
     await tapText(tester, ne.declineOrder);
+    expect(find.text(ne.declineOrderConfirm), findsOneWidget);
+    await tapText(tester, ne.declineOrder);
     expect(find.text(ne.errorInvalidStatus), findsOneWidget);
     expect(find.text(ne.statusCancelled), findsNWidgets(2));
     expect(find.text(ne.acceptOrder), findsNothing);

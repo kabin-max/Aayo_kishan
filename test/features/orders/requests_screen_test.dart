@@ -125,7 +125,9 @@ void main() {
     await host.close();
   });
 
-  testWidgets('declining moves the request down', (tester) async {
+  testWidgets('declining asks first and moves the request down', (
+    tester,
+  ) async {
     final host = FarmerHost(tester);
     host.app.server
       ..on(_list, (_) => ok(page([orderJson('o1')])))
@@ -134,6 +136,10 @@ void main() {
         (_) => ok(orderJson('o1', status: 'declined', version: 1)),
       );
     await host.open(const RequestsScreen());
+    await host.tapText('Decline');
+    await host.tapText('Back');
+    expect(host.app.server.count('POST /v1/orders/o1/decline'), 0);
+    await host.tapText('Decline');
     await host.tapText('Decline');
     expect(find.text('Older'), findsOneWidget);
     expect(find.text('Declined'), findsOneWidget);

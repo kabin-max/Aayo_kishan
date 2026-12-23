@@ -200,6 +200,7 @@
   "requestsOlder": "पुराना",
   "acceptOrder": "स्वीकार गर्नुहोस्",
   "declineOrder": "अस्वीकार गर्नुहोस्",
+  "declineOrderConfirm": "यो अनुरोध अस्वीकार गर्ने? पछि फिर्ता गर्न मिल्दैन।",
   "answerBefore": "{time} सम्म जवाफ दिनुहोस्",
   "@answerBefore": {
     "placeholders": {
