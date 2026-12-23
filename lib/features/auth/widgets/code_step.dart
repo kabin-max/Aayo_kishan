@@ -103,9 +103,7 @@ class _CodeStepState extends ConsumerState<CodeStep> {
     unawaited(
       _run(
         _Work.verify,
-        () => ref
-            .read(sessionProvider.notifier)
-            .verify(_challenge, _code.text),
+        () => ref.read(sessionProvider.notifier).verify(_challenge, _code.text),
       ),
     );
   }

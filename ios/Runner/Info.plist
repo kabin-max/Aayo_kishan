@@ -77,6 +77,11 @@
 	<string>उपजको फोटो छान्न। To choose photos of your produce.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>नजिकको उपज र लिने ठाउँका लागि। To show nearby produce and set the pickup place.</string>
+	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
+	<dict>
+		<key>Pickup</key>
+		<string>किन्नेलाई लिने ठाउँ ठ्याक्कै देखाउन। To show an accepted buyer the exact pickup point.</string>
+	</dict>
 	<key>NSLocationDefaultAccuracyReduced</key>
 	<true/>
 </dict>

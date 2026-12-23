@@ -112,6 +112,7 @@ Map<String, Object?> orderJson(
     'municipality': 'Lalitpur',
     'district': 'Lalitpur',
   },
+  'pickup': {'municipality': 'Panauti', 'district': 'Kavre'},
   'contact': withContact
       ? {'phone': '+9779811111111', 'lat': null, 'lng': null}
       : null,

@@ -254,6 +254,8 @@ test('order rows: both parties, no phone or position, nobody else', async () => 
   for (const [me, them] of [[seller, buyer], [buyer, seller]]) {
     const row = await get(me, order);
     assert.equal(row.counterpart_id, them);
+    const [listing] = await owner('select municipality, district from listings where id = $1', [row.listing_id]);
+    assert.deepEqual([row.pickup_municipality, row.pickup_district], [listing.municipality, listing.district]);
     assert.deepEqual(Object.keys(row).filter((key) => /phone|lat|lng|grid/.test(key)), []);
     assert.ok(!JSON.stringify(row).includes('+977'));
     assert.deepEqual((await as(me, 'select id from app.my_orders(null, null, 20)')), [{ id: order }]);

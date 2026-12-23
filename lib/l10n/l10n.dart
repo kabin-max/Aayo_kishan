@@ -68,6 +68,7 @@ extension KisanTexts on AppLocalizations {
       LocationProblem.denied => locationDenied,
       LocationProblem.blocked => locationBlocked,
       LocationProblem.off => locationOff,
+      LocationProblem.imprecise => locationImprecise,
       LocationProblem.unavailable => locationUnavailable,
     },
     _ => errorUnknown,

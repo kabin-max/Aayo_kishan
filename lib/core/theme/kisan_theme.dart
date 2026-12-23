@@ -1,3 +1,5 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoPageTransitionsBuilder;
 import 'package:material_ui/material_ui.dart';
 
 import 'kisan_colors.dart';
@@ -75,6 +77,42 @@ abstract final class NumberStyle {
   static final total = _base.copyWith(fontSize: 24, height: 34 / 24);
 }
 
+/// A short slide and fade. The platform's own takes about twice as long.
+class _FadeForward extends PageTransitionsBuilder {
+  const _FadeForward();
+
+  @override
+  Duration get transitionDuration => Motion.normal;
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    final eased = animation.drive(CurveTween(curve: Motion.curve));
+    return FadeTransition(
+      opacity: eased,
+      child: SlideTransition(
+        position: eased.drive(
+          Tween(begin: const Offset(0.06, 0), end: Offset.zero),
+        ),
+        child: child,
+      ),
+    );
+  }
+}
+
+/// Keeps the iPhone's swipe to go back.
+class _SwipeBack extends CupertinoPageTransitionsBuilder {
+  const _SwipeBack();
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 250);
+}
+
 ThemeData buildKisanTheme() {
   const scheme = ColorScheme.light(
     primary: KisanColors.sindoor,
@@ -111,6 +149,12 @@ ThemeData buildKisanTheme() {
     // Keeps sizes the same on every platform.
     visualDensity: VisualDensity.standard,
     materialTapTargetSize: MaterialTapTargetSize.padded,
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: _FadeForward(),
+        TargetPlatform.iOS: _SwipeBack(),
+      },
+    ),
     dividerTheme: const DividerThemeData(
       color: KisanColors.line,
       thickness: 1.5,

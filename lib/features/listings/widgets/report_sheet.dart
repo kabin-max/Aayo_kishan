@@ -176,15 +176,12 @@ class _ReportSheetState extends ConsumerState<_ReportSheet> {
                 color: selected ? KisanColors.sindoor : KisanColors.inkSoft,
               ),
               Expanded(
-                child: Text(
-                  switch (reason) {
-                    _Reason.fake => l10n.reportFake,
-                    _Reason.abuse => l10n.reportAbuse,
-                    _Reason.noShow => l10n.reportNoShow,
-                    _Reason.other => l10n.reportOther,
-                  },
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
+                child: Text(switch (reason) {
+                  _Reason.fake => l10n.reportFake,
+                  _Reason.abuse => l10n.reportAbuse,
+                  _Reason.noShow => l10n.reportNoShow,
+                  _Reason.other => l10n.reportOther,
+                }, style: Theme.of(context).textTheme.bodyLarge),
               ),
             ],
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/api_exception.dart';
 import '../../../core/api/json.dart';
 import '../../../core/providers.dart';
 import '../../../core/state/paged_controller.dart';
@@ -25,6 +26,16 @@ final ordersProvider = Provider<AsyncValue<Paged<Order>>>((ref) {
             page.withItems([for (final o in page.items) _apply(o, pending)]),
       );
 });
+
+/// Fetches the orders again without disturbing the screen, when their tab or the
+/// app is opened. A failure keeps what is shown.
+Future<void> refreshOrdersQuietly(OrdersController orders) async {
+  try {
+    await orders.refresh();
+  } on ApiException {
+    return;
+  }
+}
 
 /// One order as the server last sent it. Refresh by invalidating it.
 final serverOrderProvider = AsyncNotifierProvider.autoDispose

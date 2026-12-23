@@ -37,13 +37,14 @@ export function flowTests(context: Context): void {
     const order = { id: randomUUID(), listingId, quantityKg: 4 };
     const requested = await consumer.call('POST', '/v1/orders', order);
     assert.equal(requested.status, 201);
-    const { id: orderId, status, subtotal, serviceFee, total, counterpart } = requested.body;
+    const { id: orderId, status, subtotal, serviceFee, total, counterpart, pickup } = requested.body;
     assert.equal(orderId, order.id);
     // Sent again, as after a lost answer: the same order, and no second notification.
     const repeated = await consumer.call('POST', '/v1/orders', order);
     assert.deepEqual([repeated.status, repeated.body], [201, requested.body]);
     assert.deepEqual([status, subtotal, serviceFee, total], ['requested', 322, 0, 322]);
     assert.deepEqual(counterpart, { id: farmer.id, name: 'Sita Tamang', municipality: 'Banepa', district: 'Kavre' });
+    assert.deepEqual(pickup, { municipality: listing.municipality, district: listing.district });
     const again = await consumer.call('POST', '/v1/orders', { id: randomUUID(), listingId, quantityKg: 1 });
     assert.deepEqual([again.status, again.body.error.code], [409, 'duplicate_request']);
 

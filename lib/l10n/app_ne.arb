@@ -51,6 +51,14 @@
     }
   },
   "offlineBanner": "इन्टरनेट छैन",
+  "savedCached": "नयाँ सूची आएन। {time} को सूची हो।",
+  "@savedCached": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "offlineCached": "इन्टरनेट छैन। {time} को सूची।",
   "@offlineCached": {
     "placeholders": {
@@ -149,6 +157,7 @@
   "listingClosed": "बन्द",
   "listingHidden": "किसान टोलीले हटायो",
   "queueWaiting": "इन्टरनेट आएपछि पोस्ट हुन्छ",
+  "queueOfflineForm": "इन्टरनेट छैन। अहिले भर्नुहोस्, इन्टरनेट आएपछि पोस्ट हुन्छ।",
   "queueSending": "पोस्ट हुँदैछ",
   "queueFailed": "पोस्ट भएन",
   "queueDiscard": "हटाउनुहोस्",
@@ -170,9 +179,10 @@
   "availableUntilLabel": "कहिलेसम्म",
   "pickupLabel": "लिने ठाउँ",
   "placeAndDate": "ठाउँ र मिति",
-  "useMyLocation": "मेरो स्थान प्रयोग गर्नुहोस्",
-  "locationAdded": "स्थान थपियो",
-  "locationPrivacy": "स्वीकार गरेपछि मात्र किन्नेले स्थान देख्छन्।",
+  "useMyLocation": "म अहिले भएको ठाउँ राख्नुहोस्",
+  "locationAdded": "लिने ठाउँ राखियो",
+  "locationAgain": "ठाउँ फेरि राख्नुहोस्",
+  "locationPrivacy": "स्वीकार गरेपछि मात्र किन्नेले यो ठाउँ देख्छन्।",
   "postListing": "पोस्ट गर्नुहोस्",
   "listingPosted": "पोस्ट भयो",
   "draftPhotoMissing": "फोटो थप्नुहोस्।",
@@ -309,6 +319,8 @@
     }
   },
   "pickupPoint": "लिने ठाउँ",
+  "showOnMap": "नक्सामा हेर्नुहोस्",
+  "mapFailed": "नक्सा खुलेन। फोन गरेर ठाउँ सोध्नुहोस्।",
   "serviceFeeLabel": "सेवा शुल्क",
   "statusRequested": "जवाफ आउन बाँकी",
   "statusAccepted": "स्वीकृत",
@@ -326,7 +338,6 @@
       }
     }
   },
-  "pickupAsk": "लिने ठाउँ फोनमा सोध्नुहोस्।",
   "rateFarmer": "मूल्याङ्कन गर्नुहोस्",
   "ratingStars": "५ मध्ये {rating}",
   "@ratingStars": {
@@ -350,6 +361,7 @@
   "locationDenied": "स्थानको अनुमति छैन। जिल्ला लेखेर अगाडि बढ्नुहोस्।",
   "locationBlocked": "फोनको सेटिङबाट स्थानको अनुमति दिनुहोस्।",
   "locationOff": "फोनको लोकेसन खोल्नुहोस्।",
+  "locationImprecise": "ठाउँ ठ्याक्कै भेटिएन। सही स्थानको अनुमति दिएर बाहिर गई फेरि प्रयास गर्नुहोस्।",
   "locationUnavailable": "स्थान भेटिएन। फेरि प्रयास गर्नुहोस्।",
   "photoFailed": "फोटो खुलेन। अर्को फोटो छान्नुहोस्।",
   "photoPermission": "फोनको सेटिङबाट क्यामेरा र फोटोको अनुमति दिनुहोस्।",

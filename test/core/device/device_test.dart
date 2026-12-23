@@ -1,5 +1,6 @@
 import 'package:aayo_kishan/core/device/call_link.dart';
 import 'package:aayo_kishan/core/device/coarse_location.dart';
+import 'package:aayo_kishan/core/device/map_link.dart';
 import 'package:aayo_kishan/core/device/photo_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,6 +41,18 @@ void main() {
 
   test('locations are rounded to about 1 km', () {
     expect(roundLocation(27.62345, 85.54999), (lat: 27.62, lng: 85.55));
+  });
+
+  test('map link', () async {
+    expect(
+      mapUri(27.62345, 85.54999).toString(),
+      'https://www.google.com/maps/search/?api=1&query=27.62345%2C85.54999',
+    );
+    expect(await openMap(1, 2, launch: (_) async => true), isTrue);
+    expect(
+      await openMap(1, 2, launch: (_) => throw PlatformException(code: 'none')),
+      isFalse,
+    );
   });
 
   test('call link', () async {

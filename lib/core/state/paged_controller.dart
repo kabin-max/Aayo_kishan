@@ -65,7 +65,8 @@ abstract class PagedController<T> extends AsyncNotifier<Paged<T>> {
       return;
     }
     final epoch = ++_epoch;
-    final hadItems = state.hasValue;
+    // After an error, any older items belong to an earlier filter.
+    final hadItems = state.hasValue && !state.hasError;
     if (!hadItems) state = const AsyncLoading();
     try {
       final first = await loadFirst();

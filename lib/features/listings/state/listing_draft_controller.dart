@@ -86,9 +86,10 @@ class ListingDraftController extends AsyncNotifier<ListingDraft> {
     await edit((draft) => draft.copyWith(photo: photo));
   }
 
-  /// Throws `LocationException`.
+  /// Marks the pickup point where the farmer stands now. Throws
+  /// `LocationException`.
   Future<void> addLocation() async {
-    final location = await ref.read(coarseLocationProvider).current();
+    final location = await ref.read(pickupLocationProvider).current();
     if (ref.mounted) await edit((draft) => draft.copyWith(location: location));
   }
 

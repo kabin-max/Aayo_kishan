@@ -78,6 +78,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineBanner => 'No internet';
 
   @override
+  String savedCached(String time) {
+    return 'Could not refresh. List from $time.';
+  }
+
+  @override
   String offlineCached(String time) {
     return 'No internet. List from $time.';
   }
@@ -262,6 +267,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get queueWaiting => 'Posts when you are online';
 
   @override
+  String get queueOfflineForm =>
+      'No internet. Fill this in now. It posts when you are back online.';
+
+  @override
   String get queueSending => 'Posting';
 
   @override
@@ -321,20 +330,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get availableUntilLabel => 'Available until';
 
   @override
-  String get pickupLabel => 'Pickup place';
+  String get pickupLabel => 'Pickup point';
 
   @override
   String get placeAndDate => 'Place and date';
 
   @override
-  String get useMyLocation => 'Use my location';
+  String get useMyLocation => 'Mark where I am now';
 
   @override
-  String get locationAdded => 'Location added';
+  String get locationAdded => 'Pickup point marked';
+
+  @override
+  String get locationAgain => 'Mark it again';
 
   @override
   String get locationPrivacy =>
-      'Buyers see the location only after you accept.';
+      'A buyer sees this point only after you accept.';
 
   @override
   String get postListing => 'Post';
@@ -574,6 +586,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pickupPoint => 'Pickup place';
 
   @override
+  String get showOnMap => 'Show on map';
+
+  @override
+  String get mapFailed => 'Could not open the map. Call and ask for the place.';
+
+  @override
   String get serviceFeeLabel => 'Service fee';
 
   @override
@@ -604,9 +622,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String farmerAnswersBefore(String time) {
     return 'The farmer answers by $time.';
   }
-
-  @override
-  String get pickupAsk => 'Ask for the pickup place by phone.';
 
   @override
   String get rateFarmer => 'Rate';
@@ -658,6 +673,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationOff => 'Turn on location on your phone.';
+
+  @override
+  String get locationImprecise =>
+      'The point is not exact enough. Allow precise location and try again outside.';
 
   @override
   String get locationUnavailable => 'Location not found. Try again.';

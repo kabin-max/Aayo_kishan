@@ -164,7 +164,7 @@ create type app.order_row as (
   photo_key text, quantity_kg numeric, price_per_kg numeric, subtotal numeric, service_fee numeric,
   total numeric, expires_at timestamptz, created_at timestamptz, updated_at timestamptz,
   counterpart_id uuid, counterpart_name text, counterpart_municipality text,
-  counterpart_district text, reviewed boolean);
+  counterpart_district text, pickup_municipality text, pickup_district text, reviewed boolean);
 
 create function private.order_rows(
   p_me uuid, p_id uuid, p_before timestamptz, p_before_id uuid, p_limit int)
@@ -174,7 +174,7 @@ as $$
   select o.id, o.listing_id, private.effective_status(o)::text, p.id, p.name_ne, p.name_en,
     l.photo_key, o.quantity_kg, o.price_per_kg, o.subtotal, o.service_fee,
     o.total, o.expires_at::timestamptz, o.created_at::timestamptz, o.updated_at::timestamptz,
-    c.id, c.full_name, c.municipality, c.district,
+    c.id, c.full_name, c.municipality, c.district, l.municipality, l.district,
     exists (select 1 from public.reviews r where r.order_id = o.id)
   from public.orders o
   join public.listings l on l.id = o.listing_id

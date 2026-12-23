@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/format/numbers.dart';
+import '../core/providers.dart';
 import '../core/widgets/kisan_nav_bar.dart';
 import '../features/orders/data/order.dart';
 import '../features/orders/state/orders_controller.dart';
@@ -16,12 +17,13 @@ class FarmerTabs extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final now = ref.watch(clockProvider)();
     final waiting =
         ref
             .watch(ordersProvider)
             .value
             ?.items
-            .where((order) => order.status == OrderStatus.requested)
+            .where((order) => order.statusAt(now) == OrderStatus.requested)
             .length ??
         0;
     return _TabFrame(
@@ -78,21 +80,28 @@ KisanTab _profile(AppLocalizations l10n) => KisanTab(
   label: l10n.tabProfile,
 );
 
-class _TabFrame extends StatelessWidget {
+/// Requests for a farmer, My orders for a buyer.
+const _ordersTab = 1;
+
+class _TabFrame extends ConsumerWidget {
   const _TabFrame({required this.tabs, required this.items});
 
   final StatefulNavigationShell tabs;
   final List<KisanTab> items;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
     body: tabs,
     bottomNavigationBar: KisanNavBar(
       tabs: items,
       current: tabs.currentIndex,
       // Tapping the open tab again returns to its first page.
-      onSelect: (index) =>
-          tabs.goBranch(index, initialLocation: index == tabs.currentIndex),
+      onSelect: (index) {
+        tabs.goBranch(index, initialLocation: index == tabs.currentIndex);
+        if (index == _ordersTab && ref.read(serverOrdersProvider.exists)) {
+          refreshOrdersQuietly(ref.read(serverOrdersProvider.notifier));
+        }
+      },
     ),
   );
 }

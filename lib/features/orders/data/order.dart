@@ -33,6 +33,9 @@ typedef Counterpart = ({
   String district,
 });
 
+/// Where the produce is collected, which may differ from the farmer's address.
+typedef Pickup = ({String municipality, String district});
+
 /// Present only while the order is accepted. The position is only sent to the
 /// buyer.
 typedef Contact = ({String phone, double? lat, double? lng});
@@ -56,12 +59,14 @@ class Order {
     required this.createdAt,
     required this.updatedAt,
     required this.counterpart,
+    required this.pickup,
     required this.contact,
     required this.reviewed,
   });
 
   factory Order.fromJson(Json json) {
     final other = json['counterpart']! as Json;
+    final pickup = json['pickup']! as Json;
     final contact = json['contact'] as Json?;
     return Order(
       id: json['id']! as String,
@@ -84,6 +89,10 @@ class Order {
         name: other['name']! as String,
         municipality: other['municipality']! as String,
         district: other['district']! as String,
+      ),
+      pickup: (
+        municipality: pickup['municipality']! as String,
+        district: pickup['district']! as String,
       ),
       contact: contact == null
           ? null
@@ -112,6 +121,7 @@ class Order {
   final DateTime createdAt;
   final DateTime updatedAt;
   final Counterpart counterpart;
+  final Pickup pickup;
   final Contact? contact;
   final bool reviewed;
 
@@ -148,6 +158,7 @@ class Order {
     createdAt: createdAt,
     updatedAt: updatedAt,
     counterpart: counterpart,
+    pickup: pickup,
     // The server hides it again as soon as the order is no longer accepted.
     contact: (status ?? this.status) == OrderStatus.accepted ? contact : null,
     reviewed: reviewed ?? this.reviewed,

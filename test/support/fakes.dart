@@ -8,6 +8,7 @@ import 'package:aayo_kishan/core/api/token_store.dart';
 import 'package:aayo_kishan/core/device/coarse_location.dart';
 import 'package:aayo_kishan/core/device/network_status.dart';
 import 'package:aayo_kishan/core/device/photo_picker.dart';
+import 'package:aayo_kishan/core/device/pickup_location.dart';
 import 'package:aayo_kishan/core/providers.dart';
 import 'package:aayo_kishan/core/push/push_service.dart';
 import 'package:aayo_kishan/core/storage/local_store.dart';
@@ -158,7 +159,7 @@ class FakePicker implements PhotoPicker {
   Future<Uint8List?> recoverLost() async => lost;
 }
 
-class FakeLocation implements CoarseLocation {
+class FakeLocation implements CoarseLocation, PickupLocation {
   LocationProblem? problem;
 
   @override
@@ -219,6 +220,7 @@ class TestApp {
         PhotoCompressor((photo, longSide, quality) async => photo),
       ),
       coarseLocationProvider.overrideWithValue(location),
+      pickupLocationProvider.overrideWithValue(location),
       pushServiceProvider.overrideWithValue(push),
       apiClientProvider.overrideWith((ref) {
         final client = ApiClient(

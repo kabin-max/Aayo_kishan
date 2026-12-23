@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/auth/state/session_controller.dart';
 import '../features/listings/state/post_queue_controller.dart';
+import '../features/orders/state/orders_controller.dart';
 import 'api/api_exception.dart';
 import '../features/auth/state/session.dart';
 import 'providers.dart';
@@ -26,6 +27,12 @@ final backgroundWorkProvider = Provider<void>((ref) {
     onResume: () {
       unawaited(ref.read(postQueueStateProvider.notifier).sendNow());
       finishSignOuts();
+      if (ref.read(serverOrdersProvider.exists) &&
+          ref.read(sessionProvider) is SignedIn) {
+        unawaited(
+          refreshOrdersQuietly(ref.read(serverOrdersProvider.notifier)),
+        );
+      }
     },
   );
   ref.onDispose(lifecycle.dispose);

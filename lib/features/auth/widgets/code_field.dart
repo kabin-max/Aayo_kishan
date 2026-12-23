@@ -120,7 +120,8 @@ class _CodeFormatter extends TextInputFormatter {
     TextEditingValue oldValue,
     TextEditingValue newValue,
   ) {
-    final digits = toAsciiDigits(newValue.text).replaceAll(RegExp('[^0-9]'), '');
+    final digits = toAsciiDigits(newValue.text)
+        .replaceAll(RegExp('[^0-9]'), '');
     final code = digits.length > CodeField.length
         ? digits.substring(0, CodeField.length)
         : digits;

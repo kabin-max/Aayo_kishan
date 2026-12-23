@@ -78,6 +78,11 @@ class AppLocalizationsNe extends AppLocalizations {
   String get offlineBanner => 'इन्टरनेट छैन';
 
   @override
+  String savedCached(String time) {
+    return 'नयाँ सूची आएन। $time को सूची हो।';
+  }
+
+  @override
   String offlineCached(String time) {
     return 'इन्टरनेट छैन। $time को सूची।';
   }
@@ -259,6 +264,10 @@ class AppLocalizationsNe extends AppLocalizations {
   String get queueWaiting => 'इन्टरनेट आएपछि पोस्ट हुन्छ';
 
   @override
+  String get queueOfflineForm =>
+      'इन्टरनेट छैन। अहिले भर्नुहोस्, इन्टरनेट आएपछि पोस्ट हुन्छ।';
+
+  @override
   String get queueSending => 'पोस्ट हुँदैछ';
 
   @override
@@ -323,13 +332,17 @@ class AppLocalizationsNe extends AppLocalizations {
   String get placeAndDate => 'ठाउँ र मिति';
 
   @override
-  String get useMyLocation => 'मेरो स्थान प्रयोग गर्नुहोस्';
+  String get useMyLocation => 'म अहिले भएको ठाउँ राख्नुहोस्';
 
   @override
-  String get locationAdded => 'स्थान थपियो';
+  String get locationAdded => 'लिने ठाउँ राखियो';
 
   @override
-  String get locationPrivacy => 'स्वीकार गरेपछि मात्र किन्नेले स्थान देख्छन्।';
+  String get locationAgain => 'ठाउँ फेरि राख्नुहोस्';
+
+  @override
+  String get locationPrivacy =>
+      'स्वीकार गरेपछि मात्र किन्नेले यो ठाउँ देख्छन्।';
 
   @override
   String get postListing => 'पोस्ट गर्नुहोस्';
@@ -563,6 +576,12 @@ class AppLocalizationsNe extends AppLocalizations {
   String get pickupPoint => 'लिने ठाउँ';
 
   @override
+  String get showOnMap => 'नक्सामा हेर्नुहोस्';
+
+  @override
+  String get mapFailed => 'नक्सा खुलेन। फोन गरेर ठाउँ सोध्नुहोस्।';
+
+  @override
   String get serviceFeeLabel => 'सेवा शुल्क';
 
   @override
@@ -593,9 +612,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String farmerAnswersBefore(String time) {
     return 'किसानले $time सम्म जवाफ दिन्छन्।';
   }
-
-  @override
-  String get pickupAsk => 'लिने ठाउँ फोनमा सोध्नुहोस्।';
 
   @override
   String get rateFarmer => 'मूल्याङ्कन गर्नुहोस्';
@@ -647,6 +663,10 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get locationOff => 'फोनको लोकेसन खोल्नुहोस्।';
+
+  @override
+  String get locationImprecise =>
+      'ठाउँ ठ्याक्कै भेटिएन। सही स्थानको अनुमति दिएर बाहिर गई फेरि प्रयास गर्नुहोस्।';
 
   @override
   String get locationUnavailable => 'स्थान भेटिएन। फेरि प्रयास गर्नुहोस्।';

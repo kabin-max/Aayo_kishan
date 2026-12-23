@@ -46,7 +46,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     });
     if (phone == null) return;
     try {
-      final challenge = await ref.read(sessionProvider.notifier).sendCode(phone);
+      final challenge = await ref
+          .read(sessionProvider.notifier)
+          .sendCode(phone);
       if (mounted) setState(() => _challenge = challenge);
     } on Exception catch (error) {
       if (mounted) setState(() => _error = context.l10n.errorFrom(error));

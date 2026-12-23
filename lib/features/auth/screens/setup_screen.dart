@@ -101,7 +101,8 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
                         label: l10n.changePhone,
                         onPressed: _busy
                             ? null
-                            : () => ref.read(sessionProvider.notifier).signOut(),
+                            : () =>
+                                  ref.read(sessionProvider.notifier).signOut(),
                       ),
                     ],
                   ),

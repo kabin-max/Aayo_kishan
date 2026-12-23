@@ -24,6 +24,8 @@ interface OrderRow {
   counterpart_name: string;
   counterpart_municipality: string;
   counterpart_district: string;
+  pickup_municipality: string;
+  pickup_district: string;
   reviewed: boolean;
   contact_phone: string | null;
   contact_lat: number | null;
@@ -120,6 +122,7 @@ export class OrdersService {
       municipality: row.counterpart_municipality,
       district: row.counterpart_district,
     },
+    pickup: { municipality: row.pickup_municipality, district: row.pickup_district },
     contact:
       row.contact_phone === null
         ? null

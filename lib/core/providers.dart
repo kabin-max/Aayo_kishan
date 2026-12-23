@@ -19,6 +19,7 @@ import 'api/token_store.dart';
 import 'device/coarse_location.dart';
 import 'device/network_status.dart';
 import 'device/photo_picker.dart';
+import 'device/pickup_location.dart';
 import 'push/push_cleanup.dart';
 import 'push/push_service.dart';
 import 'storage/local_store.dart';
@@ -49,6 +50,10 @@ final photoCompressorProvider = Provider((ref) => const PhotoCompressor());
 
 final coarseLocationProvider = Provider<CoarseLocation>(
   (ref) => DeviceCoarseLocation(),
+);
+
+final pickupLocationProvider = Provider<PickupLocation>(
+  (ref) => DevicePickupLocation(),
 );
 
 final pushServiceProvider = Provider<PushService>(

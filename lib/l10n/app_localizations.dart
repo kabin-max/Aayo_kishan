@@ -215,6 +215,12 @@ abstract class AppLocalizations {
   /// **'इन्टरनेट छैन'**
   String get offlineBanner;
 
+  /// No description provided for @savedCached.
+  ///
+  /// In ne, this message translates to:
+  /// **'नयाँ सूची आएन। {time} को सूची हो।'**
+  String savedCached(String time);
+
   /// No description provided for @offlineCached.
   ///
   /// In ne, this message translates to:
@@ -551,6 +557,12 @@ abstract class AppLocalizations {
   /// **'इन्टरनेट आएपछि पोस्ट हुन्छ'**
   String get queueWaiting;
 
+  /// No description provided for @queueOfflineForm.
+  ///
+  /// In ne, this message translates to:
+  /// **'इन्टरनेट छैन। अहिले भर्नुहोस्, इन्टरनेट आएपछि पोस्ट हुन्छ।'**
+  String get queueOfflineForm;
+
   /// No description provided for @queueSending.
   ///
   /// In ne, this message translates to:
@@ -680,19 +692,25 @@ abstract class AppLocalizations {
   /// No description provided for @useMyLocation.
   ///
   /// In ne, this message translates to:
-  /// **'मेरो स्थान प्रयोग गर्नुहोस्'**
+  /// **'म अहिले भएको ठाउँ राख्नुहोस्'**
   String get useMyLocation;
 
   /// No description provided for @locationAdded.
   ///
   /// In ne, this message translates to:
-  /// **'स्थान थपियो'**
+  /// **'लिने ठाउँ राखियो'**
   String get locationAdded;
+
+  /// No description provided for @locationAgain.
+  ///
+  /// In ne, this message translates to:
+  /// **'ठाउँ फेरि राख्नुहोस्'**
+  String get locationAgain;
 
   /// No description provided for @locationPrivacy.
   ///
   /// In ne, this message translates to:
-  /// **'स्वीकार गरेपछि मात्र किन्नेले स्थान देख्छन्।'**
+  /// **'स्वीकार गरेपछि मात्र किन्नेले यो ठाउँ देख्छन्।'**
   String get locationPrivacy;
 
   /// No description provided for @postListing.
@@ -1115,6 +1133,18 @@ abstract class AppLocalizations {
   /// **'लिने ठाउँ'**
   String get pickupPoint;
 
+  /// No description provided for @showOnMap.
+  ///
+  /// In ne, this message translates to:
+  /// **'नक्सामा हेर्नुहोस्'**
+  String get showOnMap;
+
+  /// No description provided for @mapFailed.
+  ///
+  /// In ne, this message translates to:
+  /// **'नक्सा खुलेन। फोन गरेर ठाउँ सोध्नुहोस्।'**
+  String get mapFailed;
+
   /// No description provided for @serviceFeeLabel.
   ///
   /// In ne, this message translates to:
@@ -1174,12 +1204,6 @@ abstract class AppLocalizations {
   /// In ne, this message translates to:
   /// **'किसानले {time} सम्म जवाफ दिन्छन्।'**
   String farmerAnswersBefore(String time);
-
-  /// No description provided for @pickupAsk.
-  ///
-  /// In ne, this message translates to:
-  /// **'लिने ठाउँ फोनमा सोध्नुहोस्।'**
-  String get pickupAsk;
 
   /// No description provided for @rateFarmer.
   ///
@@ -1276,6 +1300,12 @@ abstract class AppLocalizations {
   /// In ne, this message translates to:
   /// **'फोनको लोकेसन खोल्नुहोस्।'**
   String get locationOff;
+
+  /// No description provided for @locationImprecise.
+  ///
+  /// In ne, this message translates to:
+  /// **'ठाउँ ठ्याक्कै भेटिएन। सही स्थानको अनुमति दिएर बाहिर गई फेरि प्रयास गर्नुहोस्।'**
+  String get locationImprecise;
 
   /// No description provided for @locationUnavailable.
   ///
