@@ -1,7 +1,11 @@
 import 'package:aayo_kishan/core/format/bikram_sambat.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 void main() {
+  setUpAll(() async {
+    await initializeDateFormatting('en');
+  });
   group('toBikramSambat', () {
     test('converts anchor and leap-year boundary dates accurately', () {
       expect(toBikramSambat(DateTime(2023, 4, 14))?.year, 2080);

@@ -47,7 +47,7 @@ void main() {
           ok({...orderJson('o1'), 'quantityKg': call.body['quantityKg']}, 201),
     );
     expect(find.text('४० के.जी. बाँकी'), findsOneWidget);
-    expect(find.text('डिसेम्बर ३० सम्म'), findsOneWidget);
+    expect(find.text('१५ पुष सम्म'), findsOneWidget);
     expect(find.text(nepali.phoneAfterAccept), findsOneWidget);
     expect(find.text('रु ८०.५'), findsOneWidget);
     await buyer.meetsGuidelines();
