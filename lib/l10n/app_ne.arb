@@ -1,0 +1,387 @@
+{
+  "@@locale": "ne",
+  "appName": "किसान",
+  "languageNepali": "नेपाली",
+  "languageEnglish": "English",
+  "actionContinue": "अगाडि बढ्नुहोस्",
+  "actionSave": "सेभ गर्नुहोस्",
+  "actionAdd": "थप्नुहोस्",
+  "actionChange": "बदल्नुहोस्",
+  "actionCancel": "रद्द गर्नुहोस्",
+  "actionClose": "बन्द गर्नुहोस्",
+  "actionBack": "पछाडि",
+  "actionRetry": "फेरि प्रयास गर्नुहोस्",
+  "actionRefresh": "ताजा गर्नुहोस्",
+  "loading": "लोड हुँदैछ",
+  "loadFailed": "खुलेन",
+  "unitKg": "के.जी.",
+  "quantityKg": "{quantity} के.जी.",
+  "@quantityKg": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerKg": "{price} प्रति के.जी.",
+  "@pricePerKg": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceKm": "{distance} कि.मी. टाढा",
+  "@distanceKm": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "placeName": "{municipality}, {district}",
+  "@placeName": {
+    "placeholders": {
+      "municipality": {
+        "type": "String"
+      },
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineBanner": "इन्टरनेट छैन",
+  "offlineCached": "इन्टरनेट छैन। {time} को सूची।",
+  "@offlineCached": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeTitle": "किसानबाट सिधै",
+  "phoneLabel": "मोबाइल नम्बर",
+  "phoneInvalid": "९ बाट सुरु हुने १० अंकको नम्बर लेख्नुहोस्।",
+  "sendCode": "कोड पठाउनुहोस्",
+  "codeLabel": "SMS मा आएको कोड",
+  "codeSentTo": "{phone} मा कोड पठाइयो",
+  "@codeSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyCode": "पुष्टि गर्नुहोस्",
+  "resendCode": "फेरि कोड पठाउनुहोस्",
+  "resendCodeIn": "{seconds} सेकेन्डपछि फेरि पठाउनुहोस्",
+  "@resendCodeIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "changePhone": "नम्बर बदल्नुहोस्",
+  "sessionExpired": "फेरि साइन इन गर्नुहोस्।",
+  "chooseRole": "के गर्न चाहनुहुन्छ?",
+  "roleFarmer": "बेच्ने",
+  "roleConsumer": "किन्ने",
+  "roleFixed": "यो पछि बदल्न मिल्दैन।",
+  "roleFarmerName": "किसान",
+  "roleConsumerName": "खरिदकर्ता",
+  "roleNewOnly": "पहिलो पटक आउनेका लागि मात्र।",
+  "roleMissing": "बेच्ने वा किन्ने छान्नुहोस्।",
+  "setupTitle": "आफ्नो विवरण भर्नुहोस्",
+  "welcomeBody": "मोबाइल नम्बर राखेर सुरु गर्नुहोस्।",
+  "phonePrivacy": "तपाईंको नम्बर अर्डर स्वीकार भएपछि मात्र देखिन्छ।",
+  "codeIncomplete": "६ अंकको कोड लेख्नुहोस्।",
+  "codeNewestOnly": "सबैभन्दा नयाँ कोड मात्र चल्छ।",
+  "tabProduce": "मेरो उपज",
+  "tabRequests": "अनुरोध",
+  "tabBrowse": "खोज्नुहोस्",
+  "tabOrders": "मेरा अर्डर",
+  "tabProfile": "प्रोफाइल",
+  "profileTitle": "प्रोफाइल",
+  "fullNameLabel": "पूरा नाम",
+  "districtLabel": "जिल्ला",
+  "municipalityLabel": "पालिका",
+  "languageLabel": "भाषा",
+  "fieldRequired": "यो भर्नुहोस्।",
+  "profileSaved": "सेभ भयो",
+  "signOut": "साइन आउट",
+  "signOutConfirm": "नपठाइएका उपज यो फोनबाट हट्छन्।",
+  "signOutEverywhere": "सबै फोनबाट साइन आउट",
+  "signOutEverywhereConfirm": "यो फोनबाट पनि साइन आउट हुन्छ।",
+  "myProduceTitle": "मेरो उपज",
+  "myProduceEmpty": "अहिले कुनै उपज छैन",
+  "myProduceEmptyBody": "फोटो, के.जी. र मूल्य राखेर बेच्न सुरु गर्नुहोस्।",
+  "myProducePast": "अब बिक्रीमा छैन",
+  "onSaleCount": "बिक्रीमा: {count}",
+  "@onSaleCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "addProduce": "उपज थप्नुहोस्",
+  "remainingKg": "{quantity} के.जी. बाँकी",
+  "@remainingKg": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingRequests": "नयाँ अनुरोध: {count}",
+  "@pendingRequests": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "closeListing": "बिक्री बन्द गर्नुहोस्",
+  "closeListingConfirm": "यो उपज सूचीबाट हट्छ। फेरि खोल्न मिल्दैन।",
+  "listingActive": "बिक्रीमा",
+  "listingSoldOut": "सकियो",
+  "listingClosed": "बन्द",
+  "listingHidden": "किसान टोलीले हटायो",
+  "queueWaiting": "इन्टरनेट आएपछि पोस्ट हुन्छ",
+  "queueSending": "पोस्ट हुँदैछ",
+  "queueFailed": "पोस्ट भएन",
+  "queueDiscard": "हटाउनुहोस्",
+  "queueDiscardConfirm": "यो उपज फोनबाट हट्छ र पोस्ट हुँदैन।",
+  "queueSavedOffline": "इन्टरनेट छैन। उपज सेभ भयो, अनलाइन हुँदा पोस्ट हुन्छ।",
+  "photoAdd": "फोटो थप्नुहोस्",
+  "photoTake": "फोटो खिच्नुहोस्",
+  "photoChoose": "ग्यालरीबाट छान्नुहोस्",
+  "photoChange": "फोटो बदल्नुहोस्",
+  "photoLabel": "उपजको फोटो",
+  "chooseProduce": "के बेच्नुहुन्छ?",
+  "produceShowAll": "अरू तरकारी",
+  "quantityLabel": "कति के.जी.?",
+  "priceLabel": "प्रति के.जी. मूल्य",
+  "priceMore": "मूल्य बढाउनुहोस्",
+  "priceLess": "मूल्य घटाउनुहोस्",
+  "priceType": "मूल्य आफैँ लेख्नुहोस्",
+  "typeNumberHint": "नम्बर थिचेर आफैँ लेख्न पनि मिल्छ।",
+  "availableUntilLabel": "कहिलेसम्म",
+  "pickupLabel": "लिने ठाउँ",
+  "placeAndDate": "ठाउँ र मिति",
+  "useMyLocation": "मेरो स्थान प्रयोग गर्नुहोस्",
+  "locationAdded": "स्थान थपियो",
+  "locationPrivacy": "स्वीकार गरेपछि मात्र किन्नेले स्थान देख्छन्।",
+  "postListing": "पोस्ट गर्नुहोस्",
+  "listingPosted": "पोस्ट भयो",
+  "draftPhotoMissing": "फोटो थप्नुहोस्।",
+  "draftProduceMissing": "उपज छान्नुहोस्।",
+  "draftQuantityInvalid": "के.जी. लेख्नुहोस्।",
+  "draftPriceInvalid": "मूल्य लेख्नुहोस्।",
+  "draftDateInvalid": "आज वा पछिको मिति छान्नुहोस्।",
+  "draftPlaceMissing": "जिल्ला र पालिका लेख्नुहोस्।",
+  "requestsTitle": "अनुरोध",
+  "requestsEmpty": "अहिले कुनै अनुरोध छैन",
+  "requestsEmptyBody": "कसैले तपाईंको उपज किन्न खोजे यहाँ देखिन्छ।",
+  "requestsHint": "२४ घण्टाभित्र जवाफ दिनुहोस्",
+  "requestNew": "नयाँ अनुरोध",
+  "requestsToHandOver": "सामान दिन बाँकी",
+  "requestsOlder": "पुराना",
+  "acceptOrder": "स्वीकार गर्नुहोस्",
+  "declineOrder": "अस्वीकार गर्नुहोस्",
+  "answerBefore": "{time} सम्म जवाफ दिनुहोस्",
+  "@answerBefore": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "browseTitle": "ताजा उपज",
+  "browseEmpty": "अहिले कुनै उपज छैन",
+  "browseNoMatch": "केही भेटिएन। अर्को नाम वा दूरी छान्नुहोस्।",
+  "browseEmptyBody": "किसानले उपज थपेपछि यहाँ देखिन्छ। पछि फेरि हेर्नुहोस्।",
+  "browseShowAll": "सबै उपज हेर्नुहोस्",
+  "browseDistanceTitle": "कति टाढासम्म?",
+  "browseDistanceNote": "नजिकैको उपज देखाउन तपाईंको स्थान चाहिन्छ।",
+  "browseLocationDenied": "स्थानको अनुमति छैन। जुनसुकै दूरीको उपज हेर्न सकिन्छ।",
+  "searchHint": "तरकारी खोज्नुहोस्",
+  "searchClear": "खोज मेटाउनुहोस्",
+  "categoryAll": "सबै",
+  "categoryLeafy": "सागपात",
+  "categoryRoot": "जरे तरकारी",
+  "categoryFruiting": "फल लाग्ने तरकारी",
+  "categoryOther": "अन्य",
+  "nearMe": "नजिकै",
+  "withinKm": "{distance} कि.मी. भित्र",
+  "@withinKm": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "anyDistance": "जुनसुकै दूरी",
+  "farmerRating": "{rating} ({count})",
+  "@farmerRating": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "noRatings": "अहिलेसम्म मूल्याङ्कन छैन",
+  "availableUntilDate": "{date} सम्म",
+  "@availableUntilDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "howMuch": "कति चाहियो?",
+  "buyMore": "के.जी. बढाउनुहोस्",
+  "buyLess": "के.जी. घटाउनुहोस्",
+  "buyTypeKg": "के.जी. आफैँ लेख्नुहोस्",
+  "phoneAfterAccept": "किसानले स्वीकार गरेपछि फोन नम्बर देखिन्छ।",
+  "listingGone": "यो उपज हटाइयो",
+  "listingGoneBody": "अब किन्न मिल्दैन। अर्को उपज हेर्नुहोस्।",
+  "dateToday": "आज",
+  "dateTomorrow": "भोलि",
+  "dateOther": "अर्को मिति",
+  "totalLabel": "जम्मा",
+  "cashOnHandover": "लिँदा नगद तिर्नुहोस्",
+  "requestToBuy": "किन्न अनुरोध गर्नुहोस्",
+  "requestSent": "अनुरोध पठाइयो",
+  "requestEarlier": "यो उपजको अनुरोध पहिले नै पठाउनुभएको थियो। त्यही अर्डर यहाँ छ।",
+  "quantityTooHigh": "{quantity} के.जी. मात्र बाँकी छ।",
+  "@quantityTooHigh": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "myOrdersTitle": "मेरा अर्डर",
+  "myOrdersEmpty": "अहिले कुनै अर्डर छैन",
+  "myOrdersEmptyBody": "उपज छानेर किन्न अनुरोध गर्नुहोस्।",
+  "ordersCount": "{count} अर्डर",
+  "@ordersCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDetails": "विवरण",
+  "hoursLeft": "{count} घण्टा बाँकी",
+  "@hoursLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "minutesLeft": "{count} मिनेट बाँकी",
+  "@minutesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "goToBrowse": "उपज हेर्नुहोस्",
+  "orderTitle": "अर्डर",
+  "cancelOrder": "अनुरोध रद्द गर्नुहोस्",
+  "completeOrder": "सामान दिइयो",
+  "completeOrderConfirm": "सामान दिएर नगद लिनुभयो?",
+  "call": "फोन गर्नुहोस्",
+  "callFailed": "फोन खुलेन। {phone} मा फोन गर्नुहोस्।",
+  "@callFailed": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "pickupPoint": "लिने ठाउँ",
+  "serviceFeeLabel": "सेवा शुल्क",
+  "statusRequested": "जवाफ आउन बाँकी",
+  "statusAccepted": "स्वीकृत",
+  "statusDeclined": "अस्वीकृत",
+  "statusExpired": "समय सकियो",
+  "statusCompleted": "पूरा भयो",
+  "statusCancelled": "रद्द भयो",
+  "orderStatusTitle": "अर्डरको अवस्था",
+  "stepRequested": "अनुरोध",
+  "farmerAnswersBefore": "किसानले {time} सम्म जवाफ दिन्छन्।",
+  "@farmerAnswersBefore": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pickupAsk": "लिने ठाउँ फोनमा सोध्नुहोस्।",
+  "rateFarmer": "मूल्याङ्कन गर्नुहोस्",
+  "ratingStars": "५ मध्ये {rating}",
+  "@ratingStars": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "commentHint": "टिप्पणी (ऐच्छिक)",
+  "sendReview": "पठाउनुहोस्",
+  "reviewSent": "धन्यवाद",
+  "report": "उजुरी गर्नुहोस्",
+  "reportReasonLabel": "के समस्या छ?",
+  "reportFake": "नक्कली वा गलत",
+  "reportAbuse": "दुर्व्यवहार",
+  "reportNoShow": "सम्पर्क वा भेट भएन",
+  "reportOther": "अन्य",
+  "reportSend": "पठाउनुहोस्",
+  "reportSent": "उजुरी पठाइयो",
+  "locationDenied": "स्थानको अनुमति छैन। जिल्ला लेखेर अगाडि बढ्नुहोस्।",
+  "locationBlocked": "फोनको सेटिङबाट स्थानको अनुमति दिनुहोस्।",
+  "locationOff": "फोनको लोकेसन खोल्नुहोस्।",
+  "locationUnavailable": "स्थान भेटिएन। फेरि प्रयास गर्नुहोस्।",
+  "photoFailed": "फोटो खुलेन। अर्को फोटो छान्नुहोस्।",
+  "photoPermission": "फोनको सेटिङबाट क्यामेरा र फोटोको अनुमति दिनुहोस्।",
+  "errorOffline": "इन्टरनेट छैन। जडान जाँचेर फेरि प्रयास गर्नुहोस्।",
+  "errorTimeout": "इन्टरनेट ढिलो छ। फेरि प्रयास गर्नुहोस्।",
+  "errorUnknown": "काम भएन। फेरि प्रयास गर्नुहोस्।",
+  "errorValidationFailed": "भरेको विवरण जाँचेर फेरि पठाउनुहोस्।",
+  "errorUnauthenticated": "फेरि साइन इन गर्नुहोस्।",
+  "errorInvalidCode": "कोड मिलेन। फेरि लेख्नुहोस् वा नयाँ कोड लिनुहोस्।",
+  "errorInvalidRefreshToken": "फेरि साइन इन गर्नुहोस्।",
+  "errorForbidden": "यो गर्न मिल्दैन। पछाडि जानुहोस्।",
+  "errorSuspended": "खाता रोकिएको छ। किसान टोलीलाई सम्पर्क गर्नुहोस्।",
+  "errorWrongRole": "यो खाताबाट मिल्दैन। अर्को नम्बरले साइन इन गर्नुहोस्।",
+  "errorProfileRequired": "पहिले प्रोफाइल भर्नुहोस्।",
+  "errorNotFound": "यो अब छैन। सूची ताजा गर्नुहोस्।",
+  "errorProfileExists": "प्रोफाइल बनिसकेको छ। एप फेरि खोल्नुहोस्।",
+  "errorDuplicateRequest": "अनुरोध पठाइसकिएको छ। मेरा अर्डर हेर्नुहोस्।",
+  "errorInvalidStatus": "यो अर्डर बदलिसकेको छ। ताजा गरेर हेर्नुहोस्।",
+  "errorOrderExpired": "अनुरोधको समय सकियो। नयाँ अनुरोध चाहिन्छ।",
+  "errorInsufficientStock": "त्यति बाँकी छैन। बाँकी के.जी. हेर्नुहोस्।",
+  "errorListingUnavailable": "यो उपज अब बिक्रीमा छैन। अर्को छान्नुहोस्।",
+  "errorAlreadyReviewed": "मूल्याङ्कन भइसकेको छ।",
+  "errorPhotoTooLarge": "फोटो ठूलो छ। अर्को फोटो छान्नुहोस्।",
+  "errorPhotoType": "यो फोटो मिल्दैन। नयाँ फोटो खिच्नुहोस्।",
+  "errorPhotoMissing": "फोटो हरायो। हटाएर फेरि थप्नुहोस्।",
+  "errorOtpRateLimited": "धेरै कोड मागियो। एक घण्टापछि प्रयास गर्नुहोस्।",
+  "errorRateLimited": "अहिलेको सीमा पुग्यो। पछि प्रयास गर्नुहोस्।",
+  "errorInternal": "हाम्रो तर्फ समस्या छ। केही बेरपछि प्रयास गर्नुहोस्।",
+  "amountTooHigh": "१,००,००० सम्म मात्र मिल्छ।",
+  "nameTooLong": "८० अक्षरसम्म मात्र लेख्नुहोस्।",
+  "textTooLong": "१,००० अक्षरसम्म मात्र लेख्नुहोस्।",
+  "draftDateTooFar": "एक वर्षभित्रको मिति छान्नुहोस्।",
+  "listingPast": "मिति सकियो",
+  "errorDatePassed": "मिति सकियो। हटाएर नयाँ मितिसहित थप्नुहोस्।"
+}

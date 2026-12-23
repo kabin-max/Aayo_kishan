@@ -66,5 +66,18 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ne</string>
+		<string>en</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>उपजको फोटो खिच्न। To take photos of your produce.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>उपजको फोटो छान्न। To choose photos of your produce.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>नजिकको उपज र लिने ठाउँका लागि। To show nearby produce and set the pickup place.</string>
+	<key>NSLocationDefaultAccuracyReduced</key>
+	<true/>
 </dict>
 </plist>
